@@ -59,6 +59,3 @@ The purpose of this repository is to maintain a record of my daily learning, pra
 
 I will continue updating this repository as I complete new tasks and learn additional concepts.
 
----
-
-**Learning by doing, one day at a time.**
