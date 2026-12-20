@@ -1,0 +1,112 @@
+
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class Day_9 {
+
+    public static void main(String[] args) {
+
+        // 1. Create an immutable course list using List.of()
+        List<String> courses = List.of(
+                "Java Programming",
+                "Data Structures",
+                "Database Systems",
+                "Web Development",
+                "Machine Learning"
+        );
+
+        // 2. Store student ID and name using Map.of()
+        Map<Integer, String> students = Map.of(
+                101, "  Aarav Sharma  ",
+                102, "Priya Nair",
+                103, "   ",
+                104, "  Rohan Verma",
+                105, "Sneha Reddy   "
+        );
+
+        // 3. Display welcome message using repeat()
+        System.out.println("=".repeat(50));
+        System.out.println("   COLLEGE STUDENT REGISTRATION SYSTEM");
+        System.out.println("=".repeat(50));
+
+        // 4. Display available courses
+        System.out.println("\nAvailable Courses:");
+
+        for (String course : courses) {
+            System.out.println("- " + course);
+        }
+
+        // 5. Display courses using lines()
+        String courseDetails = String.join("\n", courses);
+
+        System.out.println("\nCourses using lines():");
+
+        courseDetails.lines()
+                .forEach(System.out::println);
+
+        // 6. Retrieve and display student details
+        System.out.println("\n" + "-".repeat(50));
+        System.out.println("STUDENT DETAILS");
+        System.out.println("-".repeat(50));
+
+        for (Integer id : new TreeMap<>(students).keySet()) {
+            displayStudent(students, id);
+        }
+
+        // 7. Search for a student using ID
+        System.out.println("\nSearching for Student ID 999:");
+        displayStudent(students, 999);
+
+        // 8. Bonus: Test immutable list
+        System.out.println("\n" + "=".repeat(50));
+        System.out.println("BONUS: IMMUTABLE COLLECTIONS");
+        System.out.println("=".repeat(50));
+
+        try {
+            courses.add("Cloud Computing");
+        } catch (UnsupportedOperationException e) {
+            System.out.println("List Exception: " + e);
+            System.out.println("Reason: List.of() creates an immutable list.");
+        }
+
+        // 9. Bonus: Test immutable map
+        try {
+            students.put(102, "Priya Nair");
+        } catch (UnsupportedOperationException e) {
+            System.out.println("\nMap Exception: " + e);
+            System.out.println("Reason: Map.of() creates an immutable map.");
+        }
+
+        // 10. Display final collection values
+        System.out.println("\nFinal Course List: " + courses);
+        System.out.println("Student 102: " + students.get(102));
+
+        System.out.println("\n" + "=".repeat(50));
+        System.out.println("REGISTRATION SYSTEM COMPLETED!");
+        System.out.println("=".repeat(50));
+    }
+
+    // Method to retrieve and validate student details
+    private static void displayStudent(
+            Map<Integer, String> students, int id) {
+
+        String name = students.get(id);
+
+        if (name == null) {
+            System.out.println("ID " + id + ": Student not found.");
+            return;
+        }
+
+        // Check blank name using isBlank()
+        if (name.isBlank()) {
+            System.out.println("ID " + id + ": Invalid blank name.");
+            return;
+        }
+
+        // Remove unnecessary spaces using strip()
+        String cleanName = name.strip();
+
+        System.out.println("ID " + id + ": " + cleanName);
+    }
+}
